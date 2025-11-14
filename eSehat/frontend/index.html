@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>eSehat (Wizard)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header>
+    <h1>eSehat</h1>
+    <p class="disclaimer">Get Medical Predictions At Home With eSehat</p>
+  </header>
+
+  <main>
+    <!-- Progress indicator -->
+    <div id="progress" class="progress-steps card">
+      <div class="steps">
+        <div class="step" data-step="0">Intro</div>
+        <div class="step" data-step="1">Diseases</div>
+        <div class="step" data-step="2">Personal</div>
+        <div class="step" data-step="3">Vitals</div>
+        <div class="step" data-step="4">Labs & Tumor</div>
+        <div class="step" data-step="5">Review</div>
+      </div>
+      <div class="bar-outer"><div class="bar-inner" id="progressBar"></div></div>
+    </div>
+
+    <!-- Step 0: Intro / Instructions -->
+    <section class="card step-pane" data-step="0">
+      <h2>Before you begin</h2>
+      <p>
+        This tool provides an educational, model-based risk screening for several conditions.
+        It is <strong>not</strong> a diagnosis and does not replace professional clinical judgment.
+      </p>
+      <ul class="kv">
+        <li>Your inputs are processed locally in your browser and sent to your API running on your computer.</li>
+        <li>Please conduct medical tests from a reliable source and provide the data given in your reports</li>
+        <li>Results can be uncertain or incomplete — always consult a licensed clinician if you’re worried.</li>
+        <li>If you experience distressing symptoms, <b>seek medical attention immediately.</b></li>
+      </ul>
+      <div class="wizard-nav">
+        <button id="startBtn" class="primary" type="button">I Understand — Start</button>
+      </div>
+    </section>
+
+    <!-- Step 1: Choose diseases -->
+    <section class="card step-pane" data-step="1" hidden>
+      <h2>1) Choose diseases to screen</h2>
+      <div id="disease-list" class="pill-list"></div>
+      <p class="kv" style="margin-top:8px">Tip: you can screen multiple diseases at once.</p>
+      <div class="wizard-nav">
+        <button class="danger" data-action="back" type="button">Back</button>
+        <button class="primary" data-action="next" type="button">Next</button>
+      </div>
+    </section>
+
+    <!-- Step 2: Personal Details -->
+    <section class="card step-pane" data-step="2" hidden>
+      <h2>2) Personal details</h2>
+      <form class="grid">
+        <label>Age
+          <input type="number" id="age" min="1" max="120" placeholder="e.g., 55" />
+        </label>
+        <label>Sex
+          <div class="seg">
+            <input type="radio" id="sex0" name="sex" value="0" checked>
+            <input type="radio" id="sex1" name="sex" value="1">
+            <div class="seg-track">
+              <div class="seg-thumb"></div>
+              <label for="sex0">Female</label>
+              <label for="sex1">Male</label>
+            </div>
+          </div>
+        </label>
+
+        <label>Smoker
+          <div class="seg">
+            <input type="radio" id="smoker0" name="smoker" value="0" checked>
+            <input type="radio" id="smoker1" name="smoker" value="1">
+            <div class="seg-track">
+              <div class="seg-thumb"></div>
+              <label for="smoker0">No</label>
+              <label for="smoker1">Yes</label>
+            </div>
+          </div>
+        </label>
+      </form>
+      <div class="wizard-nav">
+        <button class="danger" data-action="back" type="button">Back</button>
+        <button class="primary" data-action="next" type="button">Next</button>
+      </div>
+    </section>
+
+    <!-- Step 3: Basic medical records (Vitals) -->
+    <section class="card step-pane" data-step="3" hidden>
+      <h2>3) Basic medical records</h2>
+      <form class="grid">
+        <label>BMI
+          <input type="number" id="bmi" step="0.1" min="10" max="60" placeholder="e.g., 28.3" />
+        </label>
+        <label>Blood Pressure (systolic, mmHg)
+          <input type="number" id="bp" step="1" min="70" max="220" placeholder="e.g., 138" />
+        </label>
+        <label>Glucose (mg/dL)
+          <input type="number" id="glucose" step="1" min="50" max="300" placeholder="e.g., 160" />
+        </label>
+        <label>Insulin (µU/mL)
+          <input type="number" id="insulin" step="1" min="0" max="900" placeholder="optional" />
+        </label>
+        <label>Cholesterol (mg/dL)
+          <input type="number" id="cholesterol" step="1" min="100" max="600" placeholder="e.g., 240" />
+        </label>
+
+        <!-- New kidney-related fields -->
+        <label>Sodium (mEq/L)
+          <input type="number" id="sodium" step="0.1" min="100" max="170" placeholder="e.g., 135" />
+        </label>
+        <label>Potassium (mEq/L)
+          <input type="number" id="potassium" step="0.1" min="2.0" max="8.0" placeholder="e.g., 4.5" />
+        </label>
+        <label>Hemoglobin (g/dL)
+          <input type="number" id="hemoglobin" step="0.1" min="5" max="20" placeholder="e.g., 13.5" />
+        </label>
+
+        <label>Max Heart Rate (bpm)
+          <input type="number" id="max_hr" step="1" min="60" max="220" placeholder="e.g., 150" />
+        </label>
+
+        <label>Exercise Induced Angina
+          <div class="seg">
+            <input type="radio" id="exercise0" name="exercise" value="0" checked>
+            <input type="radio" id="exercise1" name="exercise" value="1">
+            <div class="seg-track">
+              <div class="seg-thumb"></div>
+              <label for="exercise0">No</label>
+              <label for="exercise1">Yes</label>
+            </div>
+          </div>
+        </label>
+
+        <label>Hypertension history
+          <div class="seg">
+            <input type="radio" id="hypertension0" name="hypertension" value="0" checked>
+            <input type="radio" id="hypertension1" name="hypertension" value="1">
+            <div class="seg-track">
+              <div class="seg-thumb"></div>
+              <label for="hypertension0">No</label>
+              <label for="hypertension1">Yes</label>
+            </div>
+          </div>
+        </label>
+
+        <label>Heart disease history
+          <div class="seg">
+            <input type="radio" id="heart_disease0" name="heart_disease" value="0" checked>
+            <input type="radio" id="heart_disease1" name="heart_disease" value="1">
+            <div class="seg-track">
+              <div class="seg-thumb"></div>
+              <label for="heart_disease0">No</label>
+              <label for="heart_disease1">Yes</label>
+            </div>
+          </div>
+        </label>
+      </form>
+      <div class="wizard-nav">
+        <button class="danger" data-action="back" type="button">Back</button>
+        <button class="primary" data-action="next" type="button">Next</button>
+      </div>
+    </section>
+
+    <!-- Step 4: Labs & Tumor metrics -->
+    <section class="card step-pane" data-step="4" hidden>
+      <h2>4) Lab results & tumor metrics</h2>
+      <form class="grid">
+        <label>Bilirubin
+          <input type="number" id="bilirubin" step="0.1" placeholder="e.g., 1.6" />
+        </label>
+        <label>Alkaline Phosphatase
+          <input type="number" id="alk_phosphate" step="1" placeholder="e.g., 200" />
+        </label>
+        <label>SGPT (ALT)
+          <input type="number" id="sgpt" step="1" placeholder="e.g., 40" />
+        </label>
+        <label>SGOT (AST)
+          <input type="number" id="sgot" step="1" placeholder="e.g., 38" />
+        </label>
+        <label>Total Proteins
+          <input type="number" id="total_proteins" step="0.1" placeholder="e.g., 6.8" />
+        </label>
+        <label>Albumin
+          <input type="number" id="albumin" step="0.1" placeholder="e.g., 3.2" />
+        </label>
+        <label>Creatinine
+          <input type="number" id="creatinine" step="0.1" placeholder="e.g., 1.1" />
+        </label>
+
+        <label>Radius Mean
+          <input type="number" id="radius_mean" step="0.01" placeholder="e.g., 14.5" />
+        </label>
+        <label>Texture Mean
+          <input type="number" id="texture_mean" step="0.01" placeholder="e.g., 20.2" />
+        </label>
+        <label>Smoothness Mean
+          <input type="number" id="smoothness_mean" step="0.001" placeholder="e.g., 0.09" />
+        </label>
+        <label>Compactness Mean
+          <input type="number" id="compactness_mean" step="0.001" placeholder="e.g., 0.12" />
+        </label>
+        <label>Concavity Mean
+          <input type="number" id="concavity_mean" step="0.001" placeholder="e.g., 0.10" />
+        </label>
+      </form>
+      <div class="wizard-nav">
+        <button class="danger" data-action="back" type="button">Back</button>
+        <button class="primary" data-action="next" type="button">Review</button>
+      </div>
+    </section>
+
+    <!-- Step 5: Review & Submit -->
+<section class="card step-pane" data-step="5" hidden>
+  <h2>Review</h2>
+  <p class="kv">Please confirm your selections and inputs:</p>
+
+  <div id="reviewDiseases" class="kv" style="margin-bottom:8px;"></div>
+
+  <!-- NEW: table review -->
+  <div class="table-wrap">
+    <table class="table" id="reviewTable" aria-label="Your inputs">
+      <thead>
+        <tr>
+          <th style="width:45%">Field</th>
+          <th>Value</th>
+        </tr>
+      </thead>
+      <tbody id="reviewTbody">
+        <!-- rows injected by app.js -->
+      </tbody>
+    </table>
+  </div>
+
+  <div class="wizard-nav">
+    <button class="danger" data-action="back" type="button">Back</button>
+    <button id="submitBtn" class="primary" type="button">Check my risk</button>
+  </div>
+</section>
+
+    <!-- Results (hidden until submit succeeds) -->
+    <section id="resultsSection" class="card" hidden>
+      <h2>Results</h2>
+      <div id="results"></div>
+    </section>
+  </main>
+
+  <footer>
+    <small>© eSehat • Backend at http://127.0.0.1:8000</small>
+  </footer>
+
+  <script src="./app.js"></script>
+  <!-- Animated waves background -->
+<div class="waves-wrap">
+  <div class="waves">
+    <svg viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true">
+      <g class="wave wave3" fill="var(--wave3)">
+        <path d="M0,120 C150,160 300,80 450,120 C600,160 750,90 900,120 C1050,150 1125,130 1200,150 L1200,220 L0,220 Z"/>
+        <path d="M1200,120 C1350,160 1500,80 1650,120 C1800,160 1950,90 2100,120 C2250,150 2325,130 2400,150 L2400,220 L1200,220 Z"/>
+      </g>
+      <g class="wave wave2" fill="var(--wave2)">
+        <path d="M0,140 C180,180 330,110 510,140 C690,170 840,120 990,140 C1140,160 1170,150 1200,160 L1200,220 L0,220 Z"/>
+        <path d="M1200,140 C1380,180 1530,110 1710,140 C1890,170 2040,120 2190,140 C2340,160 2370,150 2400,160 L2400,220 L1200,220 Z"/>
+      </g>
+      <g class="wave wave1" fill="var(--wave1)">
+        <path d="M0,160 C200,200 360,140 560,160 C760,180 920,150 1120,160 C1180,165 1190,168 1200,170 L1200,220 L0,220 Z"/>
+        <path d="M1200,160 C1400,200 1560,140 1760,160 C1960,180 2120,150 2320,160 C2380,165 2390,168 2400,170 L2400,220 L1200,220 Z"/>
+      </g>
+    </svg>
+  </div>
+</div>
+</body>
+</html>

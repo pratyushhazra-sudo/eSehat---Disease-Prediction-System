@@ -1,0 +1,264 @@
+{
+  "diabetes": {
+    "name": "Diabetes",
+    "fields": [
+      {
+        "name": "age",
+        "type": "number",
+        "min": 1,
+        "max": 120,
+        "unit": "years",
+        "required": true
+      },
+      {
+        "name": "bmi",
+        "type": "number",
+        "min": 10,
+        "max": 60,
+        "unit": "kg/m\u00b2",
+        "required": true
+      },
+      {
+        "name": "glucose",
+        "type": "number",
+        "min": 50,
+        "max": 300,
+        "unit": "mg/dL",
+        "required": true
+      },
+      {
+        "name": "bp",
+        "type": "number",
+        "min": 70,
+        "max": 200,
+        "unit": "mmHg",
+        "required": true
+      },
+      {
+        "name": "insulin",
+        "type": "number",
+        "min": 0,
+        "max": 900,
+        "unit": "mu U/mL",
+        "required": false
+      }
+    ]
+  },
+  "heart": {
+    "name": "Heart Disease",
+    "fields": [
+      {
+        "name": "age",
+        "type": "number",
+        "min": 1,
+        "max": 120,
+        "unit": "years",
+        "required": true
+      },
+      {
+        "name": "sex",
+        "type": "number",
+        "min": 0,
+        "max": 1,
+        "unit": "0=female,1=male",
+        "required": true
+      },
+      {
+        "name": "bp",
+        "type": "number",
+        "min": 70,
+        "max": 220,
+        "unit": "mmHg",
+        "required": true
+      },
+      {
+        "name": "cholesterol",
+        "type": "number",
+        "min": 100,
+        "max": 600,
+        "unit": "mg/dL",
+        "required": true
+      },
+      {
+        "name": "max_hr",
+        "type": "number",
+        "min": 60,
+        "max": 220,
+        "unit": "bpm",
+        "required": false
+      },
+      {
+        "name": "exercise",
+        "type": "number",
+        "min": 0,
+        "max": 1,
+        "unit": "0=no,1=yes",
+        "required": false
+      }
+    ]
+  },
+  "kidney": {
+    "name": "Chronic Kidney Disease",
+    "fields": [
+      {
+        "name": "age",
+        "type": "number",
+        "min": 1,
+        "max": 120,
+        "unit": "years",
+        "required": true
+      },
+      {
+        "name": "bp",
+        "type": "number",
+        "min": 70,
+        "max": 220,
+        "unit": "mmHg",
+        "required": true
+      },
+      {
+        "name": "sodium",
+        "type": "number",
+        "min": 100,
+        "max": 170,
+        "unit": "mEq/L",
+        "required": false
+      },
+      {
+        "name": "potassium",
+        "type": "number",
+        "min": 2.0,
+        "max": 8.0,
+        "unit": "mEq/L",
+        "required": false
+      },
+      {
+        "name": "hemoglobin",
+        "type": "number",
+        "min": 5,
+        "max": 20,
+        "unit": "g/dL",
+        "required": false
+      },
+      {
+        "name": "creatinine",
+        "type": "number",
+        "min": 0.3,
+        "max": 15,
+        "unit": "mg/dL",
+        "required": false
+      }
+    ]
+  },
+  "breast_cancer": {
+    "name": "Breast Cancer",
+    "fields": [
+      {
+        "name": "radius_mean",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "texture_mean",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "smoothness_mean",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "compactness_mean",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "concavity_mean",
+        "type": "number",
+        "required": false
+      }
+    ]
+  },
+  "liver": {
+    "name": "Liver Disease",
+    "fields": [
+      {
+        "name": "age",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "bilirubin",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "alk_phosphate",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "sgpt",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "sgot",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "total_proteins",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "albumin",
+        "type": "number",
+        "required": false
+      }
+    ]
+  },
+  "stroke": {
+    "name": "Stroke",
+    "fields": [
+      {
+        "name": "age",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "hypertension",
+        "type": "number",
+        "min": 0,
+        "max": 1,
+        "required": true
+      },
+      {
+        "name": "heart_disease",
+        "type": "number",
+        "min": 0,
+        "max": 1,
+        "required": true
+      },
+      {
+        "name": "bmi",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "glucose",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "smoker",
+        "type": "number",
+        "min": 0,
+        "max": 1,
+        "required": false
+      }
+    ]
+  }
+}

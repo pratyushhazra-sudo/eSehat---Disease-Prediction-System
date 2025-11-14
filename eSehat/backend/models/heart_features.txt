@@ -1,0 +1,6 @@
+age
+sex
+bp
+cholesterol
+max_hr
+exercise

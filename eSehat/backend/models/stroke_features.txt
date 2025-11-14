@@ -1,0 +1,6 @@
+age
+hypertension
+heart_disease
+bmi
+glucose
+smoker

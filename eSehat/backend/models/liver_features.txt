@@ -1,0 +1,7 @@
+age
+bilirubin
+alk_phosphate
+sgpt
+sgot
+total_proteins
+albumin

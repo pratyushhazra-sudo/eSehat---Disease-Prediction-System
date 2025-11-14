@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Disease Details</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css" />
+
+  <!--.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <style>
+    .chart-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 800px){ .chart-wrap { grid-template-columns: 1fr; } }
+    .chart-box { height: 320px; position: relative; }
+    .chart-box canvas { width: 100% !important; height: 100% !important; display: block; }
+    .chart-caption { margin-top: 6px; font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 id="pageTitle">Disease Details</h1>
+    <p class="disclaimer">Get Medical Predictions At Home With eSehat</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2 id="diseaseName"></h2>
+      <p id="summary" class="kv"></p>
+    </section>
+
+    <!-- Risk + Contributions -->
+    <section class="card">
+      <h2>Risk Overview</h2>
+      <div class="chart-wrap">
+        <div>
+          <h3 class="kv">Risk Bar — You vs Average</h3>
+          <div class="chart-box"><canvas id="riskBar"></canvas></div>
+          <div class="chart-caption">Average is illustrative and age-adjusted; not clinical guidance.</div>
+        </div>
+        <div>
+          <h3 class="kv">Top Contributing Factors</h3>
+          <div class="chart-box"><canvas id="contribDonut"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Trend</h2>
+      <h3 class="kv">People at Your Age Over the Years (similar to your data)</h3>
+      <div class="chart-box"><canvas id="peopleLine"></canvas></div>
+    </section>
+
+    <section class="card">
+      <h2>Precautions & Recommendations</h2>
+      <ul id="adviceList"></ul>
+    </section>
+
+    <section class="card">
+      <h2>Inputs you provided</h2>
+      <div id="inputsTable" class="kv"></div>
+    </section>
+    <div class="wizard-nav">
+        <button class="danger" type="button"
+          onclick="(history.length>1?history.back():location.assign('index.html?resume=1'))">
+          Back
+        </button>
+    </div>
+  </main>
+
+  <footer>
+    <small>© eSehat • Backend at http://127.0.0.1:8000</small>
+  </footer>
+
+  <script src="./disease.js"></script>
+  <!-- Animated waves background -->
+  <div class="waves-wrap">
+    <div class="waves">
+      <svg viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true">
+        <!-- duplicate the path horizontally (two copies) inside each group to loop seamlessly -->
+        <g class="wave wave3" fill="var(--wave3)">
+          <path d="M0,120 C150,160 300,80 450,120 C600,160 750,90 900,120 C1050,150 1125,130 1200,150 L1200,220 L0,220 Z"/>
+          <path d="M1200,120 C1350,160 1500,80 1650,120 C1800,160 1950,90 2100,120 C2250,150 2325,130 2400,150 L2400,220 L1200,220 Z"/>
+        </g>
+        <g class="wave wave2" fill="var(--wave2)">
+          <path d="M0,140 C180,180 330,110 510,140 C690,170 840,120 990,140 C1140,160 1170,150 1200,160 L1200,220 L0,220 Z"/>
+          <path d="M1200,140 C1380,180 1530,110 1710,140 C1890,170 2040,120 2190,140 C2340,160 2370,150 2400,160 L2400,220 L1200,220 Z"/>
+        </g>
+        <g class="wave wave1" fill="var(--wave1)">
+          <path d="M0,160 C200,200 360,140 560,160 C760,180 920,150 1120,160 C1180,165 1190,168 1200,170 L1200,220 L0,220 Z"/>
+          <path d="M1200,160 C1400,200 1560,140 1760,160 C1960,180 2120,150 2320,160 C2380,165 2390,168 2400,170 L2400,220 L1200,220 Z"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
